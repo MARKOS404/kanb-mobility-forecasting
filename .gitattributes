@@ -1,0 +1,5 @@
+# Preserve bytes of research sources checked by the recorded hash manifests.
+*.py -text
+*.sh -text
+*.pdf binary
+*.png binary

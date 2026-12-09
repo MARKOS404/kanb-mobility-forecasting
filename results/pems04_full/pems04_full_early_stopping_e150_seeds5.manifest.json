@@ -1,0 +1,82 @@
+{
+  "experiment_id": "pems04_full_early_stopping_e150_seeds5",
+  "purpose": "validation-only activation comparison; test set sealed",
+  "test_metrics_evaluated": false,
+  "sensors": [
+    202,
+    289,
+    303,
+    2,
+    106
+  ],
+  "frozen_sensor_set": [
+    202,
+    289,
+    303,
+    2,
+    106
+  ],
+  "activations": [
+    "kanb17",
+    "kanb18",
+    "kanb21",
+    "relu",
+    "gelu",
+    "parametricgelu"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs": 150,
+  "batch": 512,
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.0003,
+    "epsilon": 1e-05
+  },
+  "target_scaling": "train_per_horizon_standard",
+  "training_control": {
+    "protocol_id": "early_stopping=1;patience=20;min_delta=0.0001;restore_best_weights=1",
+    "use_early_stopping": true,
+    "monitor": "val_loss",
+    "mode": "min",
+    "patience": 20,
+    "min_delta": 0.0001,
+    "restore_best_weights": true,
+    "maximum_epochs": 150
+  },
+  "model": {
+    "d_model": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff_dim": 128,
+    "dropout": 0.1
+  },
+  "initial_activation_parameters": {
+    "kanb17": {
+      "yp1": -0.5,
+      "a": 3.0
+    },
+    "kanb18": {
+      "yp1": -0.1,
+      "yp2": -0.2
+    },
+    "kanb21": {
+      "yp1": -0.5,
+      "a": 3.0,
+      "b": 1.0
+    }
+  },
+  "files": {
+    "PEMS04.npz": "95a3c9b720fffdb85f0330d09bfab41b0b3cad0ca86c0d7d5f3accacb4ac999a",
+    "PEMS04.csv": "68ffaa80447eb34428a9999dc28363c61406ec0fd714686d0582d2386ac6f5f7",
+    "pems04_pipeline.py": "7de4ac959910379a472ab07748f59aeedbde82abf8a1ca1db2adc9670199d089",
+    "run_pems04_smoke.py": "53bbb59e18636bfa028b49129c95326c281bda21538d91d5ec469b3a75c71d36",
+    "run_experiments.py": "99236fc4599c50493f9ca2f252ebc37d806fd7843511aa497778cb1b8ab0d9ad",
+    "run_pems04_full.sh": "57e59cc193bbb95cd9f09b55f02d315363dd7c52fe1f334e4502f2f428b19a71"
+  }
+}

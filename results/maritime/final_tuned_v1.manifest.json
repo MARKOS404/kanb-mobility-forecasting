@@ -1,0 +1,76 @@
+{
+  "runner": "run_experiments.py",
+  "runner_sha256": "6ceafa05275bb05859264fc5e0dbcc96555c218d541cdbf8c50f70ff325bd896",
+  "output_csv": "results/maritime/final_tuned_v1.csv",
+  "data_dir": "processed",
+  "processed_files": {
+    "processed/Aegean/19285.parquet": "2b3d4fd504124a535b9cbfebe51d8a24368d93be5240939c4284530e223be731",
+    "processed/Aegean/19653.parquet": "f165c8a9becf0533dded8ebafefe1e134de28a32a8545bbc5b4d73e25cbebd93",
+    "processed/Aegean/19837.parquet": "d55a8435e3f0306a4edbd6a82aeb28a163dc4fa85bdd4ea5d64b344502a7d83f",
+    "processed/Aegean/20017.parquet": "8c5c172d198bb0527f11e055b43a20e150ebed0e169b873d58637eafb979bb2b",
+    "processed/Brest/74429.parquet": "5dd49cd0668b1b9d1d8350eb48c86ef582dfadf33eb3438879dfebebe42bf980",
+    "processed/Brest/74767.parquet": "9724314f51b7a07d77ac0b8d6490f5ba911ded4ce1461adb2cb0a9d8ed8dba73",
+    "processed/Brest/74768.parquet": "cc8e3ec2db9d25fffcbb67f31c82bc200d8880de31dc0e08a2354804b2486188",
+    "processed/Brest/74769.parquet": "1440178cd1676a2af635855d0cdb5dd1b9f18c908eec80cfa0316fb0c9441cda",
+    "processed/Brest/75108.parquet": "f43d056257b879791b731165b52140e2f1279ae7bea719dc3d637c809fb23b01",
+    "processed/Brest/75447.parquet": "8867ee497502c8cbf1483e3dcb9487b07c683de31cba4ba2dcf1d0de1f40ac11"
+  },
+  "experiment_id": "final_tuned_v1",
+  "activations": [
+    "kanb17",
+    "kanb18",
+    "kanb21",
+    "relu",
+    "gelu",
+    "parametricgelu"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "epochs": 150,
+  "batch": 256,
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.0003,
+    "epsilon": 1e-05
+  },
+  "initial_parameters": {
+    "kanb17": {
+      "yp1": -0.5,
+      "a": 3.0
+    },
+    "kanb18": {
+      "yp1": -0.1,
+      "yp2": -0.2
+    },
+    "kanb21": {
+      "yp1": -0.5,
+      "a": 3.0,
+      "b": 1.0
+    }
+  },
+  "early_stopping": {
+    "enabled": false,
+    "patience": 20,
+    "min_delta": 0.0001
+  },
+  "run_scope": "all",
+  "evaluate_test": true,
+  "model": {
+    "architecture": "feature-tokenized Transformer, one model per series",
+    "d_model": 64,
+    "layers": 2,
+    "heads": 4,
+    "ff_dim": 128,
+    "dropout": 0.1
+  },
+  "python": "3.10.12",
+  "tensorflow": "2.13.0",
+  "numpy": "1.22.2",
+  "pandas": "1.5.3",
+  "publication_note": "Absolute machine paths were replaced by repository-relative paths. Recorded results and historical hashes are unchanged; the historical maritime runner hash may differ from the current source."
+}

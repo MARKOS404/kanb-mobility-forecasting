@@ -1,0 +1,18 @@
+# Obtain datasets separately; keep observations and machine artifacts local.
+data/
+processed/
+*.parquet
+*.npz
+*.npy
+*.h5
+*.hdf5
+*.keras
+checkpoints/
+logs/
+.env
+.venv*/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.idea/

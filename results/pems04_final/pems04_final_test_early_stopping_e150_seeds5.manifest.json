@@ -1,0 +1,63 @@
+{
+  "experiment_id": "pems04_final_test_early_stopping_e150_seeds5",
+  "purpose": "one-time final test for the frozen PEMS04 protocol",
+  "protocol_frozen": true,
+  "test_evaluation_authorized": true,
+  "state": "complete",
+  "expected_runs": 150,
+  "completed_ok_runs": 150,
+  "sensors": [
+    202,
+    289,
+    303,
+    2,
+    106
+  ],
+  "activations": [
+    "kanb17",
+    "kanb18",
+    "kanb21",
+    "relu",
+    "gelu",
+    "parametricgelu"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "maximum_epochs": 150,
+  "batch": 512,
+  "optimizer": {
+    "name": "Adam",
+    "learning_rate": 0.0003,
+    "epsilon": 1e-05
+  },
+  "target_scaling": "train_per_horizon_standard",
+  "training_control": {
+    "protocol_id": "early_stopping=1;patience=20;min_delta=0.0001;restore_best_weights=1",
+    "monitor": "val_loss",
+    "mode": "min",
+    "patience": 20,
+    "min_delta": 0.0001,
+    "restore_best_weights": true
+  },
+  "validation_evidence": {
+    "csv": "results/pems04_full/pems04_full_early_stopping_e150_seeds5.csv",
+    "csv_sha256": "04b762c2c7fa6d35b8be1e418133b2d84d3f8ac5b28e4917d319ea795c9671d6",
+    "manifest": "results/pems04_full/pems04_full_early_stopping_e150_seeds5.manifest.json",
+    "manifest_sha256": "b3a13d8cd77570905cab3b2920fe0b0cae54f04bed27dbbf6c8b0ebd3a9e7bb3"
+  },
+  "files": {
+    "PEMS04.npz": "95a3c9b720fffdb85f0330d09bfab41b0b3cad0ca86c0d7d5f3accacb4ac999a",
+    "PEMS04.csv": "68ffaa80447eb34428a9999dc28363c61406ec0fd714686d0582d2386ac6f5f7",
+    "pems04_pipeline.py": "7de4ac959910379a472ab07748f59aeedbde82abf8a1ca1db2adc9670199d089",
+    "run_pems04_smoke.py": "53bbb59e18636bfa028b49129c95326c281bda21538d91d5ec469b3a75c71d36",
+    "run_experiments.py": "99236fc4599c50493f9ca2f252ebc37d806fd7843511aa497778cb1b8ab0d9ad",
+    "run_pems04_full.sh": "57e59cc193bbb95cd9f09b55f02d315363dd7c52fe1f334e4502f2f428b19a71",
+    "run_pems04_final_test.py": "a6e4f8912246967b416977cbf9faa29e5d8c45ad43838028281f1cb2ee4a8915",
+    "run_pems04_final_test.sh": "ba0641307f4fb1a6137575ce8ff7c18aaab9ea9079ee43e3f74ca447fc48cf8c"
+  }
+}
